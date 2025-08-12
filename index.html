@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rental Agreement Template Generator</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 10px;
+            color: white;
+        }
+        
+        h1 {
+            margin: 0;
+            font-size: 2.5em;
+            font-weight: 300;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.1em;
+            opacity: 0.9;
+            margin-top: 10px;
+        }
+        
+        .form-section {
+            background: #f8f9ff;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border-left: 5px solid #667eea;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 15px;
+            margin-bottom: 15px;
+            align-items: center;
+        }
+        
+        .form-label {
+            font-weight: 600;
+            color: #2d3748;
+            padding: 10px;
+            background: white;
+            border-radius: 5px;
+            border: 2px solid #e2e8f0;
+        }
+        
+        .form-input {
+            padding: 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            background: white;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            transform: translateY(-2px);
+        }
+        
+        .section-title {
+            color: #2d3748;
+            font-size: 1.3em;
+            font-weight: 600;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+        }
+        
+        .generate-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 16px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 0 10px;
+        }
+        
+        .generate-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(102, 126, 234, 0.4);
+        }
+        
+        .generate-btn:active {
+            transform: translateY(-1px);
+        }
+        
+        .button-container {
+            text-align: center;
+            margin: 30px 0;
+        }
+        
+        .instructions {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border-left: 5px solid #f6ad55;
+        }
+        
+        .instructions h3 {
+            color: #c05621;
+            margin-top: 0;
+        }
+        
+        .instructions ul {
+            color: #744210;
+            line-height: 1.6;
+        }
+        
+        .preview-section {
+            background: #f7fafc;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+            border: 2px dashed #cbd5e0;
+        }
+        
+        .preview-content {
+            font-family: 'Times New Roman', serif;
+            line-height: 1.6;
+            color: #2d3748;
+        }
+        
+        .highlight {
+            background: #fef5e7;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-weight: 600;
+            color: #c05621;
+        }
+        
+        .download-options {
+            background: #e6fffa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #38b2ac;
+        }
+        
+        .download-options h3 {
+            color: #2c7a7b;
+            margin-top: 0;
+        }
+        
+        .partners-container {
+            margin-bottom: 20px;
+        }
+        
+        .partner-entry {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border-left: 3px solid #667eea;
+        }
+        
+        .partner-entry h4 {
+            color: #2d3748;
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+        
+        .partner-controls {
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .add-partner-btn, .remove-partner-btn {
+            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 14px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 0 10px;
+            font-weight: 600;
+        }
+        
+        .remove-partner-btn {
+            background: linear-gradient(135deg, #f56565 0%, #e53e3e 100%);
+        }
+        
+        .add-partner-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px rgba(72, 187, 120, 0.3);
+        }
+        
+        .remove-partner-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px rgba(245, 101, 101, 0.3);
+        }
+        
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .container {
+                margin: 10px;
+                padding: 15px;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+            
+            .generate-btn {
+                margin: 5px;
+                padding: 12px 20px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏢 Rental Agreement Generator</h1>
+            <div class="subtitle">Create professional rental agreements with dynamic data replacement</div>
+        </div>
+
+        <div class="instructions">
+            <h3>📋 How to Use This Template</h3>
+            <ul>
+                <li>Fill in all the details in the form below</li>
+                <li>Choose your preferred download format</li>
+                <li>The generated document will have all your information automatically populated</li>
+                <li>You can save and reuse this template for future agreements</li>
+            </ul>
+        </div>
+
+        <form id="rentalForm">
+            <div class="form-section">
+                <div class="section-title">📍 Basic Information</div>
+                <div class="form-row">
+                    <div class="form-label">City</div>
+                    <input type="text" class="form-input" id="city" value="Morbi">
+                </div>
+                <div class="form-row">
+                    <div class="form-label">Agreement Date</div>
+                    <input type="text" class="form-input" id="agreementDate" value="25TH JULY 2025">
+                </div>
+            </div>
+
+            <div class="form-section">
+                <div class="section-title">🏠 Lessor (Property Owner) Details</div>
+                <div class="form-row">
+                    <div class="form-label">Lessor Name</div>
+                    <input type="text" class="form-input" id="lessorName" value="KIRIT DHIRAJLAL DALSANIYA">
+                </div>
+                <div class="form-row">
+                    <div class="form-label">Lessor Age</div>
+                    <input type="text" class="form-input" id="lessorAge" value="33">
+                </div>
+                <div class="form-row">
+                    <div class="form-label">Lessor Address</div>
+                    <input type="text" class="form-input" id="lessorAddress" value="Neknam, Tal: Tankara, Dist-Morbi Gujarat-363650">
+                </div>
+            </div>
+
+            <div class="form-section">
+                <div class="section-title">🏢 Lessee (Tenant Company) Details</div>
+                <div class="form-row">
+                    <div class="form-label">Company Name</div>
+                    <input type="text" class="form-input" id="companyName" value="PRIDE CONSULTANCY">
+                </div>
+            </div>
+
+            <div class="form-section">
+                <div class="section-title">👥 Partners Information</div>
+                
+                <div class="partners-container" id="partnersContainer">
+                    <!-- Partner 1 -->
+                    <div class="partner-entry" data-partner-id="1">
+                        <h4>Partner 1:</h4>
+                        <div class="form-row">
+                            <div class="form-label">Gender</div>
+                            <select class="form-input" id="partner1Gender">
+                                <option value="Mrs.">Mrs.</option>
+                                <option value="Mr.">Mr.</option>
+                            </select>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-label">Name</div>
+                            <input type="text" class="form-input" id="partner1Name" value="EKTA MILANBHAI RAIYANI">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-label">Age</div>
+                            <input type="text" class="form-input" id="partner1Age" value="30">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-label">Address</div>
+                            <input type="text" class="form-input" id="partner1Address" value="Rohishala, Tal: Tankara, Dist. Morbi Gujarat-363650">
+                        </div>
+                    </div>
+
+                    <!-- Partner 2 -->
+                    <div class="partner-entry" data-partner-id="2">
+                        <h4>Partner 2:</h4>
+                        <div class="form-row">
+                            <div class="form-label">Gender</div>
+                            <select class="form-input" id="partner2Gender">
+                                <option value="Mr.">Mr.</option>
+                                <option value="Mrs.">Mrs.</option>
+                            </select>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-label">Name</div>
+                            <input type="text" class="form-input" id="partner2Name" value="UDAY SURESHBHAI BEDIYA">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-label">Age</div>
+                            <input type="text" class="form-input" id="partner2Age" value="22">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-label">Address</div>
+                            <input type="text" class="form-input" id="partner2Address" value="Rohishala, Tal: Tankara, Dist. Morbi Gujarat-363650">
+                        </div>
+                    </div>
+
+                    <!-- Partner 3 -->
+                    <div class="partner-entry" data-partner-id="3">
+                        <h4>Partner 3:</h4>
+                        <div class="form-row">
+                            <div class="form-label">Gender</div>
+                            <select class="form-input" id="partner3Gender">
+                                <option value="Mr.">Mr.</option>
+                                <option value="Mrs.">Mrs.</option>
+                            </select>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-label">Name</div>
+                            <input type="text" class="form-input" id="partner3Name" value="JATIN PRABHULAL BHORANIYA">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-label">Age</div>
+                            <input type="text" class="form-input" id="partner3Age" value="33">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-label">Address</div>
+                            <input type="text" class="form-input" id="partner3Address" value="Neknam, Tal: Tankara, Dist. Morbi Gujarat-363650">
+                        </div>
+                    </div>
+
+                    <!-- Partner 4 -->
+                    <div class="partner-entry" data-partner-id="4">
+                        <h4>Partner 4:</h4>
+                        <div class="form-row">
+                            <div class="form-label">Gender</div>
+                            <select class="form-input" id="partner4Gender">
+                                <option value="Mr.">Mr.</option>
+                                <option value="Mrs.">Mrs.</option>
+                            </select>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-label">Name</div>
+                            <input type="text" class="form-input" id="partner4Name" value="MANAN BHARATBHAI SIRJA">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-label">Age</div>
+                            <input type="text" class="form-input" id="partner4Age" value="32">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-label">Address</div>
+                            <input type="text" class="form-input" id="partner4Address" value="Dhokaliya, Tal: Paddhari, Dist: Rajkot Gujarat-360110">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="partner-controls">
+                    <button type="button" class="add-partner-btn" onclick="addPartner()">➕ Add Partner</button>
+                    <button type="button" class="remove-partner-btn" onclick="removePartner()">➖ Remove Partner</button>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <div class="section-title">🏢 Property Details</div>
+                <div class="form-row">
+                    <div class="form-label">Property Address</div>
+                    <textarea class="form-input" id="propertyAddress" rows="2">Survey No.919, Plot No.3&4&5, Office No.4027, 4th Floor, City Mall, Bhakti Nagar Circle, Sanala Baypass, Rajkot Morbi Highway, Morbi -363641</textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-label">Property Area</div>
+                    <input type="text" class="form-input" id="propertyArea" value="35-07 Sq. Mtr">
+                </div>
+            </div>
+
+            <div class="form-section">
+                <div class="section-title">📅 Lease Terms</div>
+                <div class="form-row">
+                    <div class="form-label">Lease Duration</div>
+                    <input type="text" class="form-input" id="leaseDuration" value="11 Months">
+                </div>
+                <div class="form-row">
+                    <div class="form-label">Start Date</div>
+                    <input type="text" class="form-input" id="startDate" value="25-07-2025">
+                </div>
+                <div class="form-row">
+                    <div class="form-label">End Date</div>
+                    <input type="text" class="form-input" id="endDate" value="24.06.2026">
+                </div>
+                <div class="form-row">
+                    <div class="form-label">Monthly Rent (Numbers)</div>
+                    <input type="text" class="form-input" id="monthlyRent" value="4000">
+                </div>
+                <div class="form-row">
+                    <div class="form-label">Monthly Rent (Words)</div>
+                    <input type="text" class="form-input" id="monthlyRentWords" value="Four Thousand">
+                </div>
+                <div class="form-row">
+                    <div class="form-label">Business Purpose</div>
+                    <textarea class="form-input" id="businessPurpose" rows="2">Accounting and Tax Consultancy Service, Gst Consultancy Service, Income Tax Return etc.</textarea>
+                </div>
+            </div>
+        </form>
+
+        <div class="download-options">
+            <h3>📄 Download Options</h3>
+            <p>Choose your preferred format for the rental agreement:</p>
+        </div>
+
+        <div class="button-container">
+            <button class="generate-btn" onclick="generateHTMLDocument()">
+                🌐 Generate HTML Document
+            </button>
+            <button class="generate-btn" onclick="generatePDFDocument()">
+                📄 Generate PDF Document
+            </button>
+            <button class="generate-btn" onclick="generateWordDocument()">
+                📝 Generate Word Document (Python)
+            </button>
+        </div>
+
+        <div class="preview-section">
+            <h3>📖 Document Preview</h3>
+            <div class="preview-content" id="previewContent">
+                <p><strong>RENTAL AGREEMENT</strong></p>
+                <p>This agreement made at <span class="highlight" id="previewCity">Morbi</span> on this <span class="highlight" id="previewDate">25TH JULY 2025</span> between,</p>
+                <p><strong>Office Lessor Mr. <span class="highlight" id="previewLessor">KIRIT DHIRAJLAL DALSANIYA</span></strong></p>
+                <p><strong>Office Lessee <span class="highlight" id="previewCompany">PRIDE CONSULTANCY</span></strong></p>
+                <p>Monthly rent: Rs <span class="highlight" id="previewRent">4000</span>/-</p>
+                <p><em>...and more content will be generated in the full document</em></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Update preview in real-time
+        function updatePreview() {
+            document.getElementById('previewCity').textContent = document.getElementById('city').value;
+            document.getElementById('previewDate').textContent = document.getElementById('agreementDate').value;
+            document.getElementById('previewLessor').textContent = document.getElementById('lessorName').value;
+            document.getElementById('previewCompany').textContent = document.getElementById('companyName').value;
+            document.getElementById('previewRent').textContent = document.getElementById('monthlyRent').value;
+        }
+
+        // Add event listeners to update preview
+        document.getElementById('rentalForm').addEventListener('input', updatePreview);
+
+        // Partner management functions
+        function addPartner() {
+            const container = document.getElementById('partnersContainer');
+            const partnerEntries = container.querySelectorAll('.partner-entry');
+            const newPartnerId = partnerEntries.length + 1;
+            
+            const newPartnerHtml = `
+                <div class="partner-entry" data-partner-id="${newPartnerId}">
+                    <h4>Partner ${newPartnerId}:</h4>
+                    <div class="form-row">
+                        <div class="form-label">Gender</div>
+                        <select class="form-input" id="partner${newPartnerId}Gender">
+                            <option value="Mr.">Mr.</option>
+                            <option value="Mrs.">Mrs.</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-label">Name</div>
+                        <input type="text" class="form-input" id="partner${newPartnerId}Name" value="">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-label">Age</div>
+                        <input type="text" class="form-input" id="partner${newPartnerId}Age" value="">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-label">Address</div>
+                        <input type="text" class="form-input" id="partner${newPartnerId}Address" value="">
+                    </div>
+                </div>
+            `;
+            
+            container.insertAdjacentHTML('beforeend', newPartnerHtml);
+            
+            // Update remove button state
+            updateRemoveButtonState();
+        }
+
+        function removePartner() {
+            const container = document.getElementById('partnersContainer');
+            const partnerEntries = container.querySelectorAll('.partner-entry');
+            
+            if (partnerEntries.length > 1) {
+                const lastPartner = partnerEntries[partnerEntries.length - 1];
+                lastPartner.remove();
+                
+                // Renumber remaining partners
+                renumberPartners();
+                
+                // Update remove button state
+                updateRemoveButtonState();
+            }
+        }
+
+        function renumberPartners() {
+            const partnerEntries = document.querySelectorAll('.partner-entry');
+            partnerEntries.forEach((entry, index) => {
+                const newId = index + 1;
+                entry.setAttribute('data-partner-id', newId);
+                entry.querySelector('h4').textContent = `Partner ${newId}:`;
+                
+                // Update input IDs
+                const genderSelect = entry.querySelector('select');
+                const nameInput = entry.querySelector('input[type="text"]');
+                const ageInput = entry.querySelectorAll('input[type="text"]')[1];
+                const addressInput = entry.querySelectorAll('input[type="text"]')[2];
+                
+                genderSelect.id = `partner${newId}Gender`;
+                nameInput.id = `partner${newId}Name`;
+                ageInput.id = `partner${newId}Age`;
+                addressInput.id = `partner${newId}Address`;
+            });
+        }
+
+        function updateRemoveButtonState() {
+            const partnerEntries = document.querySelectorAll('.partner-entry');
+            const removeBtn = document.querySelector('.remove-partner-btn');
+            
+            if (partnerEntries.length <= 1) {
+                removeBtn.disabled = true;
+                removeBtn.style.opacity = '0.5';
+                removeBtn.style.cursor = 'not-allowed';
+            } else {
+                removeBtn.disabled = false;
+                removeBtn.style.opacity = '1';
+                removeBtn.style.cursor = 'pointer';
+            }
+        }
+
+        // Initialize remove button state
+        document.addEventListener('DOMContentLoaded', function() {
+            updateRemoveButtonState();
+        });
+
+        function getFormData() {
+            const data = {
+                city: document.getElementById('city').value,
+                agreementDate: document.getElementById('agreementDate').value,
+                lessorName: document.getElementById('lessorName').value,
+                lessorAge: document.getElementById('lessorAge').value,
+                lessorAddress: document.getElementById('lessorAddress').value,
+                companyName: document.getElementById('companyName').value,
+                propertyAddress: document.getElementById('propertyAddress').value,
+                propertyArea: document.getElementById('propertyArea').value,
+                leaseDuration: document.getElementById('leaseDuration').value,
+                startDate: document.getElementById('startDate').value,
+                endDate: document.getElementById('endDate').value,
+                monthlyRent: document.getElementById('monthlyRent').value,
+                monthlyRentWords: document.getElementById('monthlyRentWords').value,
+                businessPurpose: document.getElementById('businessPurpose').value,
+                partners: []
+            };
+            
+            // Get all partner entries
+            const partnerEntries = document.querySelectorAll('.partner-entry');
+            partnerEntries.forEach((entry, index) => {
+                const partnerId = entry.getAttribute('data-partner-id');
+                const partner = {
+                    gender: document.getElementById(`partner${partnerId}Gender`).value,
+                    name: document.getElementById(`partner${partnerId}Name`).value,
+                    age: document.getElementById(`partner${partnerId}Age`).value,
+                    address: document.getElementById(`partner${partnerId}Address`).value
+                };
+                data.partners.push(partner);
+            });
+            
+            return data;
+        }
+
+        function generateHTMLDocument() {
+            const data = getFormData();
+            const documentContent = createDocumentContent(data);
+            
+            // Create and download HTML document
+            const blob = new Blob([documentContent], {
+                type: 'text/html'
+            });
+            
+            const url = window.URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `Rental_Agreement_${data.lessorName.replace(/\s+/g, '_')}_${new Date().toISOString().split('T')[0]}.html`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            window.URL.revokeObjectURL(url);
+            
+            alert('✅ HTML Rental Agreement document has been generated and downloaded successfully!');
+        }
+
+        function generatePDFDocument() {
+            const data = getFormData();
+            const documentContent = createDocumentContent(data);
+            
+            // Create a new window with the document content
+            const newWindow = window.open('', '_blank');
+            newWindow.document.write(documentContent);
+            newWindow.document.close();
+            
+            // Wait for content to load then print
+            setTimeout(() => {
+                // Set print options to remove headers and footers
+                const printOptions = {
+                    silent: false,
+                    printBackground: true,
+                    color: false,
+                    margin: {
+                        marginType: 'custom',
+                        top: 0.5,
+                        bottom: 0.5,
+                        left: 0.5,
+                        right: 0.5
+                    },
+                    landscape: false,
+                    pagesPerSheet: 1,
+                    collate: false,
+                    copies: 1,
+                    header: '',
+                    footer: ''
+                };
+                
+                // Try to use print options if available
+                if (newWindow.print) {
+                    newWindow.print();
+                }
+            }, 1000);
+            
+            alert('✅ PDF generation initiated! The print dialog will open. Choose "Save as PDF" to save the document.\n\n💡 Tip: In the print dialog, make sure to:\n• Set "More settings" → "Headers and footers" to OFF\n• Choose "Save as PDF" as destination');
+        }
+
+        function generateWordDocument() {
+            alert('📝 To generate a proper Word document, you need to run the Python script. Please run the Python file in your terminal/command prompt.');
+            
+            // Show instructions for Python usage
+            const instructions = `
+To generate a Word document:
+
+1. Make sure you have Python installed
+2. Install required packages: pip install python-docx
+3. Run the Python script: python rental_agreement_generator.py
+4. The script will create a proper .docx file
+
+Alternatively, you can:
+1. Generate the HTML document
+2. Open it in Microsoft Word
+3. Save as .docx format
+            `;
+            
+            alert(instructions);
+        }
+
+        function createDocumentContent(data) {
+            return `
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rental Agreement - ${data.lessorName}</title>
+    <style>
+        body { 
+            font-family: 'Times New Roman', serif; 
+            line-height: 1.6; 
+            margin: 40px; 
+            font-size: 12pt;
+        }
+        .center { text-align: center; }
+        .bold { font-weight: bold; }
+        .underline { text-decoration: underline; }
+        .page-break { page-break-before: always; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        td, th { border: 1px solid black; padding: 10px; text-align: left; }
+        .signature-section { margin-top: 50px; }
+        .witness-section { margin-top: 30px; }
+        .footer-section { margin-top: 100px; }
+        .signature-table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            margin: 30px 0; 
+        }
+        .signature-table td, .signature-table th { 
+            border: 2px solid black; 
+            padding: 30px; 
+            text-align: left; 
+            vertical-align: top;
+            min-height: 150px;
+        }
+        .signature-cell {
+            min-height: 150px;
+            padding: 20px;
+            line-height: 2;
+        }
+        .photo-cell {
+            width: 150px;
+            height: 120px;
+            text-align: center;
+            vertical-align: middle;
+            background-color: #f8f9fa;
+        }
+        @media print {
+            body { 
+                margin: 0.5in !important; 
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .page-break { page-break-before: always; }
+            
+            /* Remove browser headers and footers */
+            @page {
+                margin: 0.5in !important;
+                size: A4;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            
+            /* Hide browser-generated headers and footers */
+            @page :first {
+                margin-top: 0.5in !important;
+            }
+            
+            @page :left {
+                margin-left: 0.5in !important;
+            }
+            
+            @page :right {
+                margin-right: 0.5in !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- PAGE 1: RENTAL AGREEMENT -->
+    <div class="center bold">
+        <h1>RENTAL AGREEMENT</h1>
+    </div>
+    
+    <p>This agreement made at <span class="bold underline">${data.city}</span> on this <span class="bold underline">${data.agreementDate}</span> between,</p>
+    
+    <p><span class="bold underline">Office Lessor Mr. ${data.lessorName}</span><br>
+    <span class="bold underline">(First Party through its owner: -): -</span></p>
+    
+    <p>1. <span class="bold">Mr. ${data.lessorName}</span><br>
+    Aged ${data.lessorAge} Yrs. ${data.lessorAddress}</p>
+    
+    <p><span class="bold underline">Office Lessee ${data.companyName}</span><br>
+    <span class="bold underline">(Second Party) through its Partners: -</span></p>
+    
+    ${data.partners.map((partner, index) => `
+    <p>${index + 1}. <span class="bold">${partner.gender} ${partner.name}</span><br>
+    Aged ${partner.age} Yrs., Residing At ${partner.address}</p>
+    `).join('')}
+    
+    <p>The Office will be carried on ${data.propertyAddress} /or at such other place or Places, hereinafter referred to as the 'LESSEE' of the other part;</p>
+    
+    <p>WHEREAS the Lessors the lawful owner of, and otherwise well Sufficiently entitled ${data.propertyAddress} falling in the category, commercial office with an extent of <span class="bold underline">${data.propertyArea}</span> hereinafter referred to as the said premises AND WHEREAS at the request of the Lessee, the Lessor has agreed to let the said premises to the tenant for a term <span class="bold underline">of ${data.leaseDuration} commencing from date of ${data.startDate} to ${data.endDate}</span> in the manner hereinafter appearing.</p>
+    
+    <!-- PAGE 2 & 3: AGREEMENT CLAUSES -->
+    <div class="page-break"></div>
+    
+    <p><span class="bold">NOW THIS AGREEMENT WITNESSETH AND IT IS HEREBY AGREED BY AND BETWEEN THE PARTIES AS UNDER</span></p>
+    
+    <p>1. That the Lessor hereby grant to the Lessee, the right to enter into and use and remain in the said premises along with the existing fixtures and fittings listed in Annexure 1 to this Agreement and that the Lessee shall be entitled to peacefully possess, and enjoy possession of the said premises, and the other rights herein.</p>
+    
+    <p>2. That the lease hereby granted shall, unless cancelled earlier under and provision of this Agreement, remain in force for a period of <span class="bold underline">${data.leaseDuration}.</span></p>
+    
+    <p>3. That the Lessee will have the option to terminate this lease by giving one months' notice in writing to the Lessor.</p>
+    
+    <p>4. That the Lessee shall have no right to create any sub-lease or assign or transfer in any manner the lease or give to any one the possession of the said premises, or any part thereof.</p>
+    
+    <p>5. That the Lessee shall use the said premises only for business Purposes. The Lessee shall use premises for <span class="bold">${data.businessPurpose}</span></p>
+    
+    <p>6. That the Lessor shall, before handing over the said premises, ensure the working of sanitary, electrical and water supply Connections and other fittings pertaining to the said premises. It is agreed that it shall be the responsibility of the Lessor for their returning the working condition of the time of re-possession of the said Premises (reasonable wear and tear and loss or damage by fire, flood, rains, accident, irresistible force or act of God excepted).</p>
+    
+    <p>7. That the lessee is not authorized to make any alteration in the construction of the said premises. The Lessee may however install and remove his own fittings and fixtures, provided this is done without causing any excessive damage or loss to the said premises.</p>
+    
+    <p>8. That the day-to-day repair jobs such as fuse blow out, replacement of light bulbs/tubes, leakage of water taps, maintenance of the water pump and other minor repairs, etc., shall be affected by the Lessee at its own cost, and any major repairs, either structural or to the electrical or water connection. Plumbing leaks, water seepage shall be attended to by the Lessor. In the event of the Lessor failing to carry out the repairs on receiving notice from the lessee, the lessee shall undertake the necessary repairs and the lessor will be liable to immediately reimburse costs incurred by the Lessee</p>
+    
+    <p>9. That the lessor or its duly authorized agent shall have the right to enter into or upon the said premises or any part thereof at a mutually arranged convenient time for the purpose of inspection.</p>
+    
+    <p>10. That the Lessee shall use the said premises along with its fixtures and fitting in careful and responsible manner and shall handover the premises to the lessor in working condition (reasonable wear and tear and loss or damage by fire, flood, rains, accidents, irresistible force or act of God excepted).</p>
+    
+    <p>11. That in consideration of use of the said premises the lessee agrees that he shall pay to the Lessor during the period of this agreement, a monthly rent at the rate of <span class="bold underline">Monthly Rental in Rs ${data.monthlyRent}/- Rupees ${data.monthlyRentWords} only.</span> The amount will be paid in advance on or before the date of 1st day of every English calendar month unless as per mutual understanding between lessee and lessor.</p>
+    
+    <p>12. It is hereby agreed that if default is made by the lessee in payment of the rent for a period of three months, or inobservance and performance of any of the covenants and stipulations hereby contained and on the part to be observed and performed by the lessee, then on such default, the lessor shall be entitled in addition to or in the alternative to any other remedy that may be available to him at this discretion, to terminate the lease and eject the lessee from the said premises; and to take possession thereof as full and absolute owner thereof, provided that a notice in writing shall be given by the lessor to the lessee of his intention to terminate the lease and to take possession of the said premises. If the arrears of rent are paid or the lessee comply with or carry out the covenants and conditions or stipulations, within fifteen days from the service of such notice, then the lessor shall not be entitled to take possession of the said premises.</p>
+    
+    <p>13. That in addition to the compensation mentioned above, the Lessee shall pay the actual electricity, shared maintenance, Water bills for the period of the agreement directly to the Authorities concerned.</p>
+    
+    <p>14. That the Lessor shall be responsible for the payment of all taxes and levies pertaining to the said premises including but not limited to House Tax, Property Tax, other cesses, if any, and any other statutory taxes, levied by the Government or Governmental Departments. During the term of this Agreement, the Lessor shall comply with all rules, regulations and requirements of any statutory authority, local, state and central government and governmental departments in relation to the said premises.</p>
+    
+    <p>15. The Lessor <span class="bold underline">Mr. ${data.lessorName}</span> Owner of the property have permitted and allowed Lessee <span class="bold underline">M/S ${data.companyName} Partners</span> for operating and conducting their business from the above business address and to obtain registration under <span class="bold underline">Gst Number, PGVCL connection, Trade Mark, Udyam Registration, Income Tax, Bank, and Other Government Registration for the above business address.</span></p>
+    
+    <!-- PAGE 4: SIGNATURE SECTION -->
+    <div class="page-break"></div>
+    
+    <div class="signature-section">
+        <p><span class="bold">IN WITNESS WHEREOF, the parties hereto have set their hands. On the day and year first hereinabove mentioned.</span></p>
+        
+        <table class="signature-table">
+            <tr>
+                <td><span class="bold underline">Office Lessor Mr. ${data.lessorName}<br>(First Party as an Owner): -</span></td>
+                <td class="photo-cell"><span class="bold underline">Photo</span></td>
+            </tr>
+            <tr>
+                <td style="height: 120px;">………………………………………………………………<br>1. Mr. ${data.lessorName}</td>
+                <td class="photo-cell"></td>
+            </tr>
+            <tr>
+                <td><span class="bold underline">Office Lessee M/S. ${data.companyName} (Second Party) through its Partners):-</span></td>
+                <td class="photo-cell"><span class="bold underline">Photo</span></td>
+            </tr>
+            ${data.partners.map((partner, index) => {
+                const partnerNumber = index + 1;
+                const shouldAddPageBreak = partnerNumber > 0 && partnerNumber % 2 === 0 && partnerNumber < data.partners.length;
+                
+                return `
+                <tr>
+                    <td style="height: 120px;">………………………………………………………………<br>${partnerNumber}. ${partner.gender} ${partner.name}</td>
+                    <td class="photo-cell"></td>
+                </tr>
+                ${shouldAddPageBreak ? '</table><div class="page-break"></div><table class="signature-table">' : ''}
+                `;
+            }).join('')}
+        </table>
+    </div>
+    
+    <div class="witness-section">
+        <p><span class="bold underline">Witness: -</span><br>
+        Name & Address&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Signature</p>
+        <p>1. …………………………………………………&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;…………………............</p>
+        <p>2. …………………………………………………&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;……………………………..</p>
+    </div>
+    
+    <!-- LAST PAGE: RENT AGREEMENT SUMMARY -->
+    <div class="page-break"></div>
+    
+    <div class="center bold">
+        <h2>RENT AGREEMENT</h2>
+    </div>
+    
+    <p><span class="bold">Property Address:</span><br>
+    ${data.propertyAddress}</p>
+    
+    <p><span class="bold">Lessor: -</span> Mr. ${data.lessorName}</p>
+    <p><span class="bold">Lessee: -</span> ${data.partners.map((partner, index) => 
+        `${index + 1}. ${partner.gender} ${partner.name}`
+    ).join('<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;')}<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(${data.companyName} PARTNERS)</p>
+    
+    <div class="footer-section">
+        <div class="center">
+            <p><span class="bold">:: Drafted by::</span><br>
+            E&H FINCORP ASSOCIATES<br>
+            OFFICE NO-428, CITY MALL,<br>
+            BHAGTINAGAR CIRCLE,<br>
+            MORBI-RAJKOT HIGHWAY,<br>
+            MORBI-363641.<br>
+            Mo: 9737372333/9737142333</p>
+        </div>
+    </div>
+</body>
+</html>
+            `;
+        }
+    </script>
+</body>
+</html>
